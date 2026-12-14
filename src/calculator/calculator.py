@@ -10,7 +10,8 @@ class InvalidInputException(Exception):
 
 class Calculator:
     """Calculator class providing basic arithmetic operations."""
-
+    MAX_VALUE = 1000000
+    MIN_VALUE = -1000000
 
 
     def add(self, a, b):
@@ -25,7 +26,12 @@ class Calculator:
 
         Raises:
             InvalidInputException: If any input is outside valid range
+
         """
+        if a > self.MAX_VALUE or b > self.MAX_VALUE:
+            raise InvalidInputException()
+        if a < self.MIN_VALUE or b < self.MIN_VALUE:
+            raise InvalidInputException()
         return a + b
 
     def subtract(self, a, b):
@@ -41,6 +47,10 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        if a > self.MAX_VALUE or b > self.MAX_VALUE:
+            raise InvalidInputException()
+        if a < self.MIN_VALUE or b < self.MIN_VALUE:
+            raise InvalidInputException()
         return a - b
 
     def multiply(self, a, b):
@@ -56,6 +66,10 @@ class Calculator:
         Raises:
             InvalidInputException: If any input is outside valid range
         """
+        if a > self.MAX_VALUE or b > self.MAX_VALUE:
+            raise InvalidInputException()
+        if a < self.MIN_VALUE or b < self.MIN_VALUE:
+            raise InvalidInputException()
         return a * b
 
     def divide(self, a, b):
@@ -74,6 +88,10 @@ class Calculator:
         """
         if b == 0:
             raise ValueError("Cannot divide by zero")
+        if a > self.MAX_VALUE or b > self.MAX_VALUE:
+            raise InvalidInputException()
+        if a < self.MIN_VALUE or b < self.MIN_VALUE:
+            raise InvalidInputException()
         return a / b
 
 
